@@ -1,40 +1,39 @@
-const {add , sub} = require("./maths")
+const http = require('http');
 const fs = require("fs");
+const url = require("url");
 
 
-fs.writeFile('data.txt', 'Hello node.js' , (err)=>{
-  if(err){
-    console.log(err);
-    return;
-  }
+const server = http.createServer((req,res)=>{
+  if(req.url === "/favicon.ico") return res.end()
 
-  console.log("data written");
+  const log = `${Date.now()} , ${req.url} , new request received!\n`
+  const myUrl = url.parse(req.url , true);
+  console.log(myUrl)
+
+  fs.appendFile("data.txt",log , (err,data)=>{
+    if(err){
+      console.log(data)
+    }
+
+    else{
+      switch(myUrl.pathname){
+        case "/":
+          res.end("this is HomePage");
+          break;
+        case "/about":
+          const username = myUrl.query.myName
+          res.end(`Hello ${username} this is aboutpage`);
+          break;
+        case "/contact":
+          res.end("this is contacts");
+          break;
+      }
+    }
+  })
+
 })
 
-fs.appendFile("data.txt", "\n here's another ",(err)=>{
-  if(err){
-    console.log(err);
-    return;
-  }
-
-  console.log('Data added succesfully ')
-})
-
-fs.readFile("data.txt",'utf-8',(err,data)=>{
-  if(err){
-    console.log(err);
-    return;
-  }
-
-  console.log(data);
-})
-
-
-
-
-
-
-
-
-
+server.listen(3005 ,()=>
+  console.log("server running smoothly >_<")
+)
 
