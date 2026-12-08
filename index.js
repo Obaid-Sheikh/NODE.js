@@ -6,6 +6,10 @@ const app = express()
 
 app.use(express.urlencoded({extended : false}))
 
+app.use((req,res,next)=>{
+
+})
+
 app.get("/" ,(req,res)=>{
   return res.send("Hello everyone")
 } )
