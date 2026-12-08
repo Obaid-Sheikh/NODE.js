@@ -1,6 +1,7 @@
 const express = require("express");
 const users = require("./MOCK_DATA.json"); 
 const fs = require("fs")
+const mongoose = require("mongoose");
 
 const app = express()
 
@@ -9,6 +10,38 @@ app.use(express.urlencoded({extended : false}))
 app.use((req,res,next)=>{
 
 })
+
+mongoose.connect("mongodb://127.0.0.1:27017/first-dbs")
+.then(()=> console.log("mongoose connected"))
+.catch((err)=> console.log(err))
+
+const userSchema = new mongoose.Schema({
+  first_name : {
+    type : String,
+    required : true 
+  },
+
+  last_name : {
+    type : String
+  },
+
+  email : {
+    type : String ,
+    required : true , 
+    unique : true,
+  },
+
+  jobTitle : {
+    type : String
+  },
+
+  gender : {
+    type : String
+  },
+
+})
+
+const User = mongoose.model("user" ,userSchema)
 
 app.get("/" ,(req,res)=>{
   return res.send("Hello everyone")
@@ -40,9 +73,15 @@ app.get("/api/users/:id" , (req,res)=>{
 app.post("/api/users" , (req,res)=>{
   const body = req.body
   console.log(body)
+  if( !body || !body.first_name || !body.last_name || !body.email || !body.jobTitle || !body.gender ){
+    return res.status(400).json({
+      msg : "all fields are required"
+    })
+  }
+
   users.push({...body , id : users.length+1})
   fs.writeFile("./MOCK_DATA.json" , JSON.stringify(users) , (err,data)=>{
-    res.json({ status : "pending", id : users.length})
+    res.status(201).json({ status : "pending", id : users.length})
   })
 })
 
