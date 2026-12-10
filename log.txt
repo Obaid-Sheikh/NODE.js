@@ -1,0 +1,11 @@
+
+ 1796932681504 , ::1 , GET , /api/users
+ 1796932689951 , ::1 , GET , /users
+ 1796932824781 , ::1 , GET , /api/users
+ 1796932830256 , ::1 , GET , /users
+ 1796932831991 , ::1 , GET , /users
+ 1796932845210 , ::1 , GET , /api/users/6b1aed6b39469c37658ce995
+ 1796932882240 , ::1 , POST , /api/users
+ 1796932970941 , ::1 , PATCH , /api/users/6b1aed6b39469c37658ce995
+ 1796932998947 , ::1 , DELETE , /api/users/6b1b0512f3b5291842aafdd2
+ 1796933007882 , ::1 , POST , /api/users
